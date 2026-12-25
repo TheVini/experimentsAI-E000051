@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000051: Deep reservoir against a trained GRU on three sequence tasks not used in E000018 (Rossler, Henon, MSO8)"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: CC-BY-4.0
+repository-code: "https://github.com/TheVini/experimentsAI-E000051"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "Reservoir computing and trained gated recurrent networks are often compared on a few benchmark series, and we found no study that equalizes the tuning budget on Rossler, Henon and eight-sinusoid (MSO8) prediction. We compare a 3 x 100-unit deep echo state network (ridge readout, 301 trained parameters) with a hidden-64 GRU on these three tasks, each arm tuned with 12 independent trials of 3 tuning seeds and run with 10 final seeds on newly generated sequences. The test nRMSE ratio desn / gru is 3.28 on Rossler (the GRU is better), 0.49 on Henon (the reservoir is better) and 10.77 on MSO8 (the GRU is better), Holm p < 0.0001 for all three, so the task-dependent pattern of an earlier experiment on four other tasks appears again; the written expectations matched the result on 1 of 3 tasks. The deep reservoir is better than a single reservoir of the same size on all three tasks (exploratory). The reservoir's MSO8 result may be limited by its 12-trial search. The setting is three synthetic tasks and one model size."
+keywords:
+  - "reservoir computing"
+  - "GRU"
+  - "Rossler"
+  - "Henon"
+  - "MSO"

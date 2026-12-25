@@ -1,0 +1,16 @@
+{
+ "task": "rossler",
+ "arm": "gru",
+ "seed": 9,
+ "data_seed": 109,
+ "cfg": {
+  "lr": 0.020058981084040944,
+  "weight_decay": 0.0022377101829779613,
+  "clip": 0.3721139555004515
+ },
+ "val_nrmse": 0.0012695989289859954,
+ "test_nrmse": 0.0012373053939725364,
+ "train_seconds": 3.694793971008039,
+ "params": 13313,
+ "diverged": false
+}

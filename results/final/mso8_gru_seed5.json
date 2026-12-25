@@ -1,0 +1,16 @@
+{
+ "task": "mso8",
+ "arm": "gru",
+ "seed": 5,
+ "data_seed": 105,
+ "cfg": {
+  "lr": 0.019668426076431045,
+  "weight_decay": 0.0006650207053627881,
+  "clip": 6.687838763830965
+ },
+ "val_nrmse": 0.08934364207903756,
+ "test_nrmse": 0.03498564083468696,
+ "train_seconds": 4.201846876996569,
+ "params": 12929,
+ "diverged": false
+}

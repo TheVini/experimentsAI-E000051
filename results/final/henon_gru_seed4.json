@@ -1,0 +1,16 @@
+{
+ "task": "henon",
+ "arm": "gru",
+ "seed": 4,
+ "data_seed": 104,
+ "cfg": {
+  "lr": 0.013626372959353305,
+  "weight_decay": 4.404314677962482e-06,
+  "clip": 0.3558460398083777
+ },
+ "val_nrmse": 0.007522497866315776,
+ "test_nrmse": 0.007517346320165495,
+ "train_seconds": 3.839899308004533,
+ "params": 12929,
+ "diverged": false
+}

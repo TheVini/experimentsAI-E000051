@@ -1,0 +1,179 @@
+id: E000051
+title: Deep reservoir against a trained GRU on three sequence tasks not used in E000018 (Rossler, Henon, MSO8)
+slug: reservoir-vs-gru-more-tasks
+status: concluded
+derived_from: E000018
+techniques:
+- deep echo state network
+- GRU
+- ridge readout
+- Rossler system
+- Henon map
+- multiple superimposed oscillators
+- independent tuning draws
+- equivalence testing (TOST)
+references:
+- title: Comparison between DeepESNs and gated RNNs on multivariate time-series prediction (arXiv:1812.11527), found in the
+    2026-12-25 search
+  url: https://arxiv.org/abs/1812.11527
+  reason: DeepESN, LSTM and GRU on four polyphonic music datasets; not the tasks used here
+- title: 'Shahi, Fenton, Cherry (2022): LSTM and GRU against echo state networks and NVAR on chaotic series, found in the
+    2026-12-25 search'
+  url: https://pubmed.ncbi.nlm.nih.gov/35755176
+  reason: gated RNNs underperformed on chaotic series within the tested ranges; tuning budget not equalized
+- title: Vlachas et al. (2019), backpropagation-trained gated RNNs against reservoir computing on Lorenz-96 and Kuramoto-Sivashinsky
+    (arXiv:1910.05266), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/1910.05266
+  reason: reservoir against gated RNNs on spatio-temporal chaos; other tasks
+- title: E000018-r2 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000018-r2
+  reason: 'parent: protocol and code, four other tasks'
+fields:
+- reservoir computing
+- recurrent networks
+hypothesis:
+  h1: On the Rossler system, the Henon map and an eight-sinusoid signal (MSO8), none of which was used in E000018, a 3-layer
+    deep echo state network of 300 units (ridge readout) differs in test nRMSE from a trained 64-unit GRU by at least 10%
+    on at least one task, each arm tuned with 12 independent trials of 3 tuning seeds and 10 final seeds, each on a newly
+    generated sequence (two-sided Welch on log nRMSE, Holm over 3).
+  h0: Each ratio is equivalent within +-10% (TOST, alpha 0.05); comparisons that are neither a difference nor equivalent are
+    reported as inconclusive.
+  preregistered_on: '2026-12-25'
+  preregistered_commit: 682421c
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- reservoir computing
+- GRU
+- Rossler
+- Henon
+- MSO
+pros:
+- 'Pre-registered replication-style extension with the protocol of E000018-r2 unchanged and three new tasks of different type:
+  all three desn / gru comparisons are clear differences (ratios 3.28, 0.49 and 10.77, Holm p < 0.0001, 10 seeds each on a
+  new generated sequence), so the verdicts do not depend on one lucky sequence'
+- 'The comparison shows task dependence in both directions with one design: the reservoir is better on Henon (half the error)
+  while the GRU is better on Rossler (3.3 times lower error) and MSO8 (10.8 times lower); the written expectations were right
+  on 1 of 3 tasks, which limits how much a task-type argument can be trusted'
+- 'Small and fast: 0 of 90 final runs and 0 of 108 tuning trials diverged, the whole experiment took 16 minutes of wall time,
+  and the reservoir arms need 301 trained parameters against about 13 000 for the GRU and 0.6 to 4 s of training time against
+  5.6 to 6.2 s'
+cons:
+- Three synthetic tasks, one reservoir size (300 units), one GRU size (hidden 64, 1 500 steps), univariate or low-dimensional
+  inputs; real data and longer or larger models could reverse the ordering
+- 'The reservoir''s MSO8 result looks under-tuned: best validation nRMSE 0.58 and median 0.88 over 12 trials, with winning
+  ridge values (1.4e-9 to 4.8e-9) close to the lower limit of the range for the deep reservoir on all three tasks; the 10.8-fold
+  GRU advantage may shrink with a larger search'
+- The GRU has about 43 times more trained parameters than a reservoir readout and tunes 3 hyperparameters against 4 or 5;
+  for MSO8 one of ten GRU seeds is an outlier (0.357 against a median of 0.034)
+potential_benefits: 'Shows that the choice between a reservoir and a trained GRU on a time-series task cannot be made from
+  the task family alone: three tasks with similar chaotic or quasi-periodic character split two to one for the GRU and in
+  the opposite direction from a written expectation'
+conclusion: 'H1 is supported: on all three tasks that were not in E000018 the deep echo state network and the trained GRU
+  differ by far more than 10%, in task-dependent directions. The ratio of test nRMSE desn / gru is 3.28 on Rossler (95% CI
+  [2.88, 3.74], Cohen''s d +8.50; the GRU is better), 0.49 on Henon (CI [0.44, 0.55], d -5.92; the reservoir is better) and
+  10.77 on MSO8 (CI [6.29, 18.45], d +4.41; the GRU is better), Holm p < 0.0001 for all three (10 seeds per arm, each on a
+  newly generated sequence; each arm tuned with 12 independent trials of 3 tuning seeds). The medians are 0.0047 against 0.0014
+  (Rossler), 0.0033 against 0.0067 (Henon) and 0.4815 against 0.0342 (MSO8). The task-dependent pattern of E000018-r2 (one
+  task to the reservoir, the others to the GRU) therefore appears again, but the expectations written before the run were
+  right on only 1 of 3 tasks (Rossler): the reservoir was expected to win on MSO8 and lose on Henon, and the opposite happened.
+  Exploratory (uncorrected): the 3 x 100-unit reservoir beats the single 300-unit reservoir on all three tasks (ratios 0.35,
+  0.70, 0.69). The reservoir arms have 301 trained parameters against about 13 000 for the GRU. Caveats: the reservoir''s
+  best validation nRMSE on MSO8 is only 0.58 (median trial 0.88) and its winning ridge values lie at 1.4e-9 to 4.8e-9 against
+  a lower limit of 1e-9, so the MSO8 result may reflect the 12-trial search rather than a limit of reservoirs.'
+abstract: Reservoir computing and trained gated recurrent networks are often compared on a few benchmark series, and we found
+  no study that equalizes the tuning budget on Rossler, Henon and eight-sinusoid (MSO8) prediction. We compare a 3 x 100-unit
+  deep echo state network (ridge readout, 301 trained parameters) with a hidden-64 GRU on these three tasks, each arm tuned
+  with 12 independent trials of 3 tuning seeds and run with 10 final seeds on newly generated sequences. The test nRMSE ratio
+  desn / gru is 3.28 on Rossler (the GRU is better), 0.49 on Henon (the reservoir is better) and 10.77 on MSO8 (the GRU is
+  better), Holm p < 0.0001 for all three, so the task-dependent pattern of an earlier experiment on four other tasks appears
+  again; the written expectations matched the result on 1 of 3 tasks. The deep reservoir is better than a single reservoir
+  of the same size on all three tasks (exploratory). The reservoir's MSO8 result may be limited by its 12-trial search. The
+  setting is three synthetic tasks and one model size.
+concluded_on: '2026-12-25'
+findings:
+- id: F-152
+  kind: mixed
+  statement: 'On three tasks not used in E000018 (Rossler, Henon, eight superimposed sinusoids), a 3 x 100-unit deep echo
+    state network with a ridge readout and a hidden-64 GRU differ in test nRMSE in task-dependent directions (10 seeds, each
+    on a newly generated sequence; 12 independent tuning trials of 3 seeds per arm): ratio desn / gru 3.28 on Rossler (95%
+    CI [2.88, 3.74], the GRU is better), 0.49 on Henon (CI [0.44, 0.55], the reservoir is better) and 10.77 on MSO8 (CI [6.29,
+    18.45], the GRU is better), Holm p < 0.0001 for all three.'
+- id: F-153
+  kind: negative
+  statement: 'The pre-registered task-type expectations failed on 2 of 3 tasks: the reservoir was expected to win on the quasi-periodic
+    MSO8 signal (it has a 10.77 times higher nRMSE than the GRU) and to lose on the Henon map (it has half the GRU''s error);
+    the reservoir''s MSO8 tuning was also the weakest (best validation nRMSE 0.58, median trial 0.88, winning ridge near the
+    lower limit), so the MSO8 gap may be partly a search limit.'
+- id: F-154
+  kind: positive
+  statement: 'Exploratory (uncorrected): the 3 x 100-unit deep reservoir has lower test nRMSE than a single 300-unit reservoir
+    on all three tasks (ratio 0.35 on Rossler, 0.70 on Henon, 0.69 on MSO8; Cohen''s d -10.4, -2.8, -3.1), the same direction
+    as the depth effect on 2 of 4 tasks in E000018-r2.'
+ers:
+  conclusion:
+    date: '2026-12-25'
+    N: 2.0
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-25 searches (snippet-level) found DeepESN against gated RNNs on polyphonic music (1812.11527), gated
+        RNNs against reservoirs on Lorenz-96 and Kuramoto-Sivashinsky (1910.05266) and a 2022 comparison on chaotic series
+        without equalized tuning, and no benchmark of a deep echo state network against a GRU on Rossler, Henon or MSO8: known
+        methods on new tasks with the protocol of E000018-r2, an extension rather than a new method.'
+      E: 10 seeds per cell, each on a newly generated sequence, 12 independent tuning trials of 3 seeds per arm; all three
+        confirmatory comparisons are clear differences (ratios 3.28, 0.49, 10.77; d +8.50, -5.92, +4.41; Holm p < 0.0001)
+        on three tasks, but all are synthetic, one reservoir size and one GRU size, with the reservoir's MSO8 search weak
+        (best validation 0.58) and its ridge near the lower limit.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit 682421c); one-command script; no
+        download (synthetic data); 00:44:29 of summed run time (about 16 min wall, three tasks in parallel); no clean-clone
+        run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison of two model families on three synthetic series; no application.'
+      A: 'Practical gain: guidance only in a narrow setting: the reservoir halves the GRU''s error on Henon with 301 trained
+        parameters against 12 929 and trains in 4 s against 6 s, while the GRU is 3.3 and 10.8 times more accurate on Rossler
+        and MSO8, so no model family is usable by default for time series of this kind without testing both.'
+      C: Reservoir computing against recurrent networks is an active research line (2026 benchmark critiques and a tutorial
+        review in the searches), though these tasks are classical; neither a central nor a rising topic.
+    search_queries:
+    - deep echo state network versus GRU LSTM comparison Rossler Henon multiple superimposed oscillators prediction benchmark
+    - reservoir computing versus gated recurrent networks chaotic time series forecasting fair comparison hyperparameter tuning
+      budget
+  last_commit:
+    date: '2026-12-25'
+    N: 2.0
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-25 searches (snippet-level) found DeepESN against gated RNNs on polyphonic music (1812.11527), gated
+        RNNs against reservoirs on Lorenz-96 and Kuramoto-Sivashinsky (1910.05266) and a 2022 comparison on chaotic series
+        without equalized tuning, and no benchmark of a deep echo state network against a GRU on Rossler, Henon or MSO8: known
+        methods on new tasks with the protocol of E000018-r2, an extension rather than a new method.'
+      E: 10 seeds per cell, each on a newly generated sequence, 12 independent tuning trials of 3 seeds per arm; all three
+        confirmatory comparisons are clear differences (ratios 3.28, 0.49, 10.77; d +8.50, -5.92, +4.41; Holm p < 0.0001)
+        on three tasks, but all are synthetic, one reservoir size and one GRU size, with the reservoir's MSO8 search weak
+        (best validation 0.58) and its ridge near the lower limit.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit 682421c); one-command script; no
+        download (synthetic data); 00:44:29 of summed run time (about 16 min wall, three tasks in parallel); no clean-clone
+        run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison of two model families on three synthetic series; no application.'
+      A: 'Practical gain: guidance only in a narrow setting: the reservoir halves the GRU''s error on Henon with 301 trained
+        parameters against 12 929 and trains in 4 s against 6 s, while the GRU is 3.3 and 10.8 times more accurate on Rossler
+        and MSO8, so no model family is usable by default for time series of this kind without testing both.'
+      C: Reservoir computing against recurrent networks is an active research line (2026 benchmark critiques and a tutorial
+        review in the searches), though these tasks are classical; neither a central nor a rising topic.
+    search_queries:
+    - deep echo state network versus GRU LSTM comparison Rossler Henon multiple superimposed oscillators prediction benchmark
+    - reservoir computing versus gated recurrent networks chaotic time series forecasting fair comparison hyperparameter tuning
+      budget
